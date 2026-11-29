@@ -5824,3 +5824,116 @@ body[data-theme="crystals"] #leaderboardOverlay .sheet-modal-wide {
     0 30px 80px -30px rgba(0, 0, 0, 0.95),
     0 0 55px -18px rgba(244, 63, 94, 0.58) !important;
 }
+
+/* ============================================================
+   v75 - "Game Over" card: the overlay covers the whole viewport
+   instead of the stage box, the card is optically centred and
+   the vertical rhythm is compact, so the share button always
+   fits inside the card together with the new-record badge
+   ============================================================ */
+#overScreen {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+#overScreen .panel {
+  width: min(100%, 380px);
+  max-height: 100% !important;
+  margin: auto !important;
+  padding: 18px 20px 18px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+#overScreen .panel::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+}
+#overScreen .kicker {
+  margin: 0 0 3px !important;
+  font-size: 11px !important;
+  letter-spacing: 0.2em !important;
+}
+#overScreen .panel-title {
+  margin: 0 0 8px !important;
+  font-size: 22px !important;
+}
+#overScreen .final {
+  margin: 8px 0 2px !important;
+  padding: 10px 12px !important;
+  gap: 0 !important;
+  border-radius: 16px !important;
+}
+#overScreen .final-label {
+  font-size: 10.5px !important;
+  letter-spacing: 0.18em !important;
+}
+#overScreen .final-score {
+  font-size: clamp(29px, 8.4vw, 36px) !important;
+  line-height: 1.02 !important;
+}
+#overScreen .record-badge {
+  display: none !important;
+  margin-top: 7px !important;
+  font-size: 12.4px !important;
+  letter-spacing: 0.1em !important;
+}
+#overScreen .record-badge.show {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+}
+#overScreen .record {
+  margin-top: 4px !important;
+  font-size: 14px !important;
+}
+#overScreen .second-chance {
+  margin-top: 8px !important;
+  padding: 10px 12px !important;
+  font-size: 14.5px !important;
+}
+#overScreen .btn-row {
+  margin-top: 8px !important;
+}
+#overScreen .btn-row .btn {
+  padding: 12px 10px !important;
+  font-size: 14.5px !important;
+}
+#overScreen .share-btn {
+  margin-top: 8px !important;
+  padding: 10px 12px !important;
+  font-size: 14px !important;
+}
+@media (max-height: 740px) {
+  #overScreen .panel { padding: 14px 16px !important; }
+  #overScreen .panel-title { font-size: 20px !important; margin-bottom: 6px !important; }
+  #overScreen .final { margin: 6px 0 2px !important; padding: 8px 10px !important; }
+  #overScreen .final-score { font-size: 30px !important; }
+  #overScreen .record-badge { margin-top: 5px !important; font-size: 11.6px !important; }
+  #overScreen .record { margin-top: 3px !important; font-size: 13.2px !important; }
+  #overScreen .second-chance { margin-top: 6px !important; padding: 9px 10px !important; font-size: 13.8px !important; }
+  #overScreen .btn-row { margin-top: 6px !important; }
+  #overScreen .btn-row .btn { padding: 10px 8px !important; font-size: 13.8px !important; }
+  #overScreen .share-btn { margin-top: 6px !important; padding: 9px 10px !important; font-size: 13.4px !important; }
+}
+@media (max-height: 560px) {
+  #overScreen .kicker { display: none !important; }
+  #overScreen .final-score { font-size: 26px !important; }
+}
+
+/* ---- v75 Telegram: symmetric top/bottom insets keep the card
+   in the optical centre of the visible area ---- */
+#overScreen {
+  position: fixed !important;
+  inset: 0 !important;
+  --over-inset: max(var(--tg-top-inset, 0px), env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px), 10px);
+  padding: var(--over-inset) 12px !important;
+}
