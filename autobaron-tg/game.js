@@ -1881,8 +1881,8 @@ function renderProfile(){
       '</div>' +
     '</div>' +
     '<div class="panel"><h3>' + (isEn() ? 'Friends' : 'Друзья') + '</h3>' +
-      '<div class="desc">' + (isEn() ? 'Invite a friend and get +$300.' : 'Пригласите друга и получите +$300.') + '</div>' +
-      '<button class="btn primary block" data-action="invite-friend">' + (isEn() ? 'Invite friend (+$300)' : 'Пригласить друга (+$300)') + '</button>' +
+      '<div class="desc">' + (isEn() ? 'Invite a friend and get +$300.' : 'Пригласите друга и получите +27 000 ₽.') + '</div>' +
+      '<button class="btn primary block" data-action="invite-friend">' + (isEn() ? 'Invite friend (+$300)' : 'Пригласить друга (+27 000 ₽)') + '</button>' +
     '</div>' +
     '<div class="panel settings-panel"><h3>Настройки</h3><div class="desc">Прогресс сохраняется автоматически в localStorage.</div>' +
       '<div class="settings-list">' +
@@ -2495,7 +2495,7 @@ function claimTelegramRefBonus(){
     state.money += 45000;
     syncMoney(true);
     save();
-    toast(isEn() ? 'Friend invite bonus claimed! +$500' : 'Бонус по приглашению друга получен! +$500', 'good');
+    toast(isEn() ? 'Friend invite bonus claimed! +$500' : 'Бонус по приглашению друга получен! +45 000 ₽', 'good');
   }catch(err){ /* noop */ }
 }
 function inviteFriend(){
@@ -2513,7 +2513,7 @@ function inviteFriend(){
   syncMoney(true);
   save();
   renderAll();
-  toast(isEn() ? 'Invite sent: +$300' : 'Приглашение отправлено: +$300', 'good');
+  toast(isEn() ? 'Invite sent: +$300' : 'Приглашение отправлено: +27 000 ₽', 'good');
 }
 
 function init(loaded){
