@@ -1884,7 +1884,7 @@ function renderProfile(){
       '<div class="desc">' + (isEn() ? 'Invite a friend and get +$300.' : 'Пригласите друга и получите +27 000 ₽.') + '</div>' +
       '<button class="btn primary block" data-action="invite-friend">' + (isEn() ? 'Invite friend (+$300)' : 'Пригласить друга (+27 000 ₽)') + '</button>' +
     '</div>' +
-    '<div class="panel settings-panel"><h3>Настройки</h3><div class="desc">Прогресс сохраняется автоматически в localStorage.</div>' +
+    '<div class="panel settings-panel"><h3>Настройки</h3><div class="desc">Прогресс сохраняется автоматически.</div>' +
       '<div class="settings-list">' +
         '<div class="settings-line"><span class="settings-label">Язык / Language</span>' +
           '<div class="lang-switch settings-control" role="group" aria-label="Language">' +

@@ -218,8 +218,8 @@
     'Звук вкл': 'Sound on',
     'Сброс прогресса игры': 'Reset game progress',
     'Звук выключен': 'Sound off',
-    'Прогресс сохраняется автоматически в localStorage.':
-      'Progress is saved automatically to localStorage.',
+    'Прогресс сохраняется автоматически.': 'Progress is saved automatically.',
+    'Реклама загружается, попробуйте через пару секунд': 'Ad is loading, try again in a couple of seconds',
     'Репутация и капитал открывают новые лиги.': 'Reputation and capital unlock new leagues.',
     'Инвестиции в бизнес не сгорают: скидки, диагностика и VIP-клиенты работают на каждой сделке. Новый уровень лиги открывается по пиковому капиталу и репутации.':
       'Business investments never expire: discounts, diagnostics, and VIP clients work on every deal. New league tier unlocks by peak capital and reputation.',
