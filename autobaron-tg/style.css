@@ -180,7 +180,7 @@
   display:inline-block;margin-top:7px;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
   color:#6ee7b7;border:1px solid rgba(16,185,129,.3);background:rgba(16,185,129,.09);
   padding:2px 6px;border-radius:5px;
-}.ticket-right {display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:104px}.ticket-trend {font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.ticket-trend.up {color:var(--emerald)}.ticket-trend.down {color:var(--amber)}.modal-body > .ticket {margin:4px 0 2px}/* ---------- диагностика узлов ---------- */
+}.ticket-right {display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:104px}.ticket-trend {font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.ticket-trend.up {color:var(--emerald)}.ticket-trend.down {color:var(--amber)}.modal-body .ticket {margin:4px 0 2px}/* ---------- диагностика узлов ---------- */
 .diag-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.gauge {
   min-width:0;border:1px solid var(--line);border-radius:12px;padding:9px 10px;
   background:rgba(255,255,255,.025);
@@ -211,15 +211,15 @@
   padding-top:1px;padding-right:1px;min-width:104px;
 }.ticket-trend {font-size:12.5px}
 @media (max-width:430px){.ticket {padding:12px 12px 11px}.ticket-name {font-size:15.5px}.ticket-meta {font-size:10px}.ticket-right {min-width:84px}.ticket-tag {font-size:8px;padding:2px 5px}}/* ---------- модальный тикет: график на всю ширину ---------- */
-.modal-body > .ticket {
+.modal-body .ticket {
   display:flex;
   align-items:stretch;
   gap:12px;
-}.modal-body > .ticket .ticket-left {
+}.modal-body .ticket .ticket-left {
   flex:0 1 auto;
   min-width:0;
   max-width:52%;
-}.modal-body > .ticket .ticket-right {
+}.modal-body .ticket .ticket-right {
   flex:1 1 0;
   min-width:0;
   width:100%;
@@ -227,8 +227,8 @@
   margin-left:0;
   padding-top:0;
   align-items:stretch;
-}.modal-body > .ticket .ticket-trend {text-align:right}
-@media (max-width:430px){.modal-body > .ticket .ticket-left {max-width:48%}.modal-body > .ticket {gap:9px}}/* ---------- график цены ---------- */
+}.modal-body .ticket .ticket-trend {text-align:right}
+@media (max-width:430px){.modal-body .ticket .ticket-left {max-width:48%}.modal-body .ticket {gap:9px}}/* ---------- график цены ---------- */
 .chart-head {display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}.chart-label {font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap}.ticket-trend {padding:2px 7px;border-radius:6px;border:1px solid transparent;font-size:10.5px}.ticket-trend.up {color:#6ee7b7;background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.28)}.ticket-trend.down {color:#fcd34d;background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.28)}.chart {display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;width:100%;margin-top:5px}.chart-scale {
   display:flex;flex-direction:column;justify-content:space-between;height:42px;
   font-size:7px;line-height:1;color:var(--muted-2);text-align:right;
@@ -236,7 +236,7 @@
 }.chart-main {min-width:0}.chart-plot {height:42px}.chart-svg {width:100%;height:42px;display:block;overflow:visible}.chart-line {filter:drop-shadow(0 0 4px var(--c))}.chart-x {
   display:flex;justify-content:space-between;gap:4px;margin-top:4px;
   font-size:6.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap;
-}.car-card .chart-scale, .car-card .chart-x, .car-card .chart-label {display:none}.car-card .chart {display:block;margin-top:4px}.car-card .chart-plot, .car-card .chart-svg {height:40px}.modal-body > .ticket .chart-scale {height:88px;font-size:8px}.modal-body > .ticket .chart-plot, .modal-body > .ticket .chart-svg {height:88px}.modal-body > .ticket .chart {margin-top:7px;gap:8px}.modal-body > .ticket .chart-x {font-size:8px;margin-top:6px}.modal-body > .ticket .chart-head {margin-bottom:1px}/* ---------- достижения ---------- */
+}.car-card .chart-scale, .car-card .chart-x, .car-card .chart-label {display:none}.car-card .chart {display:block;margin-top:4px}.car-card .chart-plot, .car-card .chart-svg {height:40px}.modal-body .ticket .chart-scale {height:88px;font-size:8px}.modal-body .ticket .chart-plot, .modal-body .ticket .chart-svg {height:88px}.modal-body .ticket .chart {margin-top:7px;gap:8px}.modal-body .ticket .chart-x {font-size:8px;margin-top:6px}.modal-body .ticket .chart-head {margin-bottom:1px}/* ---------- достижения ---------- */
 .ach-root {position:fixed;inset:0;z-index:95;display:none}.ach-root.open {display:grid;place-items:center;padding:18px}.ach-backdrop {position:absolute;inset:0;background:rgba(3,5,9,.8);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);animation:fadeIn .25s ease both}.ach-modal {
   position:relative;width:100%;max-width:430px;max-height:88vh;overflow-y:auto;
   padding:26px 22px 22px;text-align:center;border-radius:20px;
@@ -926,12 +926,12 @@ body, .app, main, #app {
     width: 100% !important;
     height: 40px !important;
   }}/* ===== мобильная модалка: двухэтажная шапка и широкий график ===== */
-@media (max-width: 899px) {.modal-body > .ticket {
+@media (max-width: 899px) {.modal-body .ticket {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: flex-start !important;
     gap: 0 !important;
-  }.modal-body > .ticket .ticket-left {
+  }.modal-body .ticket .ticket-left {
     flex: 0 0 100% !important;
     width: 100% !important;
     max-width: 100% !important;
@@ -943,22 +943,22 @@ body, .app, main, #app {
     gap: 0 10px !important;
     padding-left: 5px !important;
     overflow: visible !important;
-  }.modal-body > .ticket .ticket-emblem {
+  }.modal-body .ticket .ticket-emblem {
     flex: 0 0 44px !important;
     width: 44px !important;
     height: 44px !important;
     margin: 0 0 4px 0 !important;
-  }.modal-body > .ticket .ticket-emblem .emblem-svg {
+  }.modal-body .ticket .ticket-emblem .emblem-svg {
     width: 44px !important;
     height: 44px !important;
-  }.modal-body > .ticket .ticket-name {
+  }.modal-body .ticket .ticket-name {
     flex: 1 1 0% !important;
     min-width: 0 !important;
     margin-top: 6px !important;
     white-space: normal !important;
     line-height: 1.2 !important;
     overflow-wrap: anywhere !important;
-  }.modal-body > .ticket .ticket-meta {
+  }.modal-body .ticket .ticket-meta {
     flex: 1 1 100% !important;
     width: 100% !important;
     margin-top: 5px !important;
@@ -966,25 +966,25 @@ body, .app, main, #app {
     overflow: visible !important;
     text-overflow: clip !important;
     line-height: 1.4 !important;
-  }.modal-body > .ticket .ticket-tags {
+  }.modal-body .ticket .ticket-tags {
     flex: 1 1 100% !important;
     margin-top: 6px !important;
-  }.modal-body > .ticket .ticket-right {
+  }.modal-body .ticket .ticket-right {
     flex: 0 0 100% !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     margin: 8px 0 0 0 !important;
     align-items: stretch !important;
-  }.modal-body > .ticket .chart {
+  }.modal-body .ticket .chart {
     width: 100% !important;
-  }.modal-body > .ticket .chart-plot,
-  .modal-body > .ticket .chart-svg {
+  }.modal-body .ticket .chart-plot,
+  .modal-body .ticket .chart-svg {
     width: 100% !important;
     height: 48px !important;
-  }.modal-body > .ticket .chart-scale {
+  }.modal-body .ticket .chart-scale {
     height: 48px !important;
-  }.modal-body > .ticket .chart-head {
+  }.modal-body .ticket .chart-head {
     justify-content: space-between !important;
     flex-wrap: nowrap !important;
   }}/* ===== мобильная плашка новостей рынка ===== */
@@ -1196,7 +1196,7 @@ body, .app, main, #app {
     max-width:118px !important;
     box-sizing:border-box !important;
     padding-right:4px !important;
-  }.modal-body > .ticket .ticket-meta{
+  }.modal-body .ticket .ticket-meta{
     flex:1 1 100% !important;
     width:100% !important;
     white-space:nowrap !important;
@@ -1205,7 +1205,7 @@ body, .app, main, #app {
   }}
 @media (max-width:480px){}/* ---------- VIP: таймер и одна строка характеристик ---------- */
 .club-active b {font-variant-numeric:tabular-nums;letter-spacing:.01em}.ticket-meta-single {font-size:11px;letter-spacing:-.01em;white-space:normal;overflow:visible;line-height:1.35}
-@media (max-width:899px){.ticket-meta-single, .car-card .ticket-meta-single, .modal-body > .ticket .ticket-meta-single {font-size:9px !important;letter-spacing:-.015em !important;margin-top:3px !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}}body.no-rewarded-ad [data-action="ad-diagnose"], body.no-rewarded-ad [data-action="ad-speedup"] {display:none !important}.lang-switch {
+@media (max-width:899px){.ticket-meta-single, .car-card .ticket-meta-single, .modal-body .ticket .ticket-meta-single {font-size:9px !important;letter-spacing:-.015em !important;margin-top:3px !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}}body.no-rewarded-ad [data-action="ad-diagnose"], body.no-rewarded-ad [data-action="ad-speedup"] {display:none !important}.lang-switch {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -1470,4 +1470,201 @@ body, .app, main, #app {
   width: 100% !important;
   min-height: 48px !important;
   border-radius: 14px !important;
+}
+
+
+/* ---------- Yandex Games: no selection / no context menu artefacts ---------- */
+html, body, .app, button, canvas, .hud, .topbar, .bottomnav, .bottom, .stage {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+canvas { -webkit-tap-highlight-color: transparent; }
+
+/* ================= PERF: cheap compositing, no fullscreen blur ================= */
+.modal-backdrop {
+  background: rgba(3, 5, 9, 0.86) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.ach-backdrop {
+  background: rgba(3, 5, 9, 0.9) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.modal-close {
+  background: rgba(9, 12, 18, 0.86);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.chart-line { filter: none !important; }
+.ticket-emblem { filter: none !important; }
+@media (max-width: 899px) {
+  .topbar {
+    background: rgba(9, 12, 18, 0.94) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .bottomnav {
+    background: rgba(9, 12, 18, 0.97) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .toast {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+/* ================= desktop modals: centered compact cards (>=768px) ================= */
+@media (min-width: 768px) {
+  .modal-root.open,
+  .modal-root.open.welcome-open {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 16px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  .modal-root.open .modal,
+  .modal-root.open.welcome-open .modal {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    margin: auto !important;
+    width: 100% !important;
+    max-width: 520px;
+    height: auto !important;
+    max-height: calc(100dvh - 32px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    padding-bottom: 0 !important;
+    border: 1px solid var(--line-strong) !important;
+    border-bottom: 1px solid var(--line-strong) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75) !important;
+    transform: none !important;
+    animation: fadeIn 0.18s ease both !important;
+  }
+  .modal-root.open .modal.modal-wide {
+    width: 94% !important;
+    max-width: 860px;
+    height: auto !important;
+    max-height: 94vh !important;
+  }
+  .modal-root.open .modal-grip { display: none !important; }
+  .modal-root .modal-close { display: flex !important; }
+  .modal-root.open .modal-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 20px 16px !important;
+  }
+  .modal-root.open .welcome-body,
+  .modal-root.open .vip-body {
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+    padding: 14px 20px 16px !important;
+    gap: 10px !important;
+  }
+  .modal-root.open .welcome-card { padding: 16px 16px 14px; }
+  .modal-root.open .modal-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 22px;
+    align-items: start;
+  }
+  .modal-root.open .mc-right { padding-top: 32px; }
+  .modal-root.open.welcome-open .modal {
+    width: 100% !important;
+    max-width: 540px;
+    margin: 0 auto !important;
+    border-radius: 20px !important;
+    padding-bottom: 16px !important;
+  }
+}
+/* no vertical scroll inside modals on 720px+ tall screens */
+@media (min-width: 768px) and (min-height: 720px) {
+  .modal-root.open .modal-body { padding: 12px 20px 14px !important; }
+  .modal-root.open .section-title { margin: 10px 0 7px; }
+  .modal-root.open .modal-price { margin-top: 8px; padding: 9px 12px; }
+  .modal-root.open .inspect-list { gap: 6px; }
+  .modal-root.open .diag-actions { margin-top: 9px; }
+  .modal-root.open .modal-foot { margin-top: 10px; }
+  .modal-root.open .replies { gap: 6px; margin-top: 8px; }
+  .modal-root.open .chat { max-height: 170px; }
+  .modal-root.open .club-perks { gap: 8px; }
+  .modal-root.open .welcome-body,
+  .modal-root.open .vip-body { padding: 12px 18px 14px !important; }
+}
+/* compact side-by-side ticket inside modals on tablets */
+@media (min-width: 768px) and (max-width: 899px) {
+  .modal-root .modal-body .ticket {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: start !important;
+    gap: 10px !important;
+  }
+  .modal-root .modal-body .ticket .ticket-left {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    padding-left: 0 !important;
+  }
+  .modal-root .modal-body .ticket .ticket-emblem {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin: 0 0 6px 0 !important;
+  }
+  .modal-root .modal-body .ticket .ticket-emblem .emblem-svg {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .modal-root .modal-body .ticket .ticket-name {
+    flex: 0 0 auto !important;
+    margin-top: 0 !important;
+  }
+  .modal-root .modal-body .ticket .ticket-meta {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin-top: 3px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.3 !important;
+  }
+  .modal-root .modal-body .ticket .ticket-tags {
+    flex: 0 0 auto !important;
+    margin-top: 5px !important;
+  }
+  .modal-root .modal-body .ticket .ticket-right {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  .modal-root .modal-body .ticket .ticket-right .chart { width: 132px !important; }
+  .modal-root .modal-body .ticket .chart-plot,
+  .modal-root .modal-body .ticket .chart-svg {
+    width: 132px !important;
+    height: 56px !important;
+  }
+  .modal-root .modal-body .ticket .chart-scale { height: 56px !important; }
 }
