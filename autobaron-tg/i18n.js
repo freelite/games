@@ -602,7 +602,8 @@
   var originals = new WeakMap();
   var observer = null;
   var applying = false;
-  var pending = false;
+  var scheduled = false;
+  var dirty = false;
 
   function normalize(value) {
     return String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
@@ -656,7 +657,11 @@
     ['Цена продажи', 'Sale price'],
     ['цена продажи', 'sale price'],
     ['Мойка', 'Wash'],
+    ['мойка', 'wash'],
     ['Ремонт', 'Repair'],
+    ['ремонт', 'repair'],
+    ['Офферы быстрее на', 'Offers faster by'],
+    ['офферы быстрее на', 'offers faster by'],
     ['восстановление', 'restoration'],
     ['наценка', 'markup'],
     ['шанс торга', 'haggle chance'],
@@ -748,16 +753,17 @@
   }
 
   function run(root) {
-    if (applying) { pending = true; return; }
+    if (applying) { dirty = true; return; }
     applying = true;
     try { walk(root || document.body); } finally { applying = false; }
+    if (dirty) { dirty = false; schedule(); }
   }
 
   function schedule() {
-    if (pending) return;
-    pending = true;
+    if (scheduled) return;
+    scheduled = true;
     requestAnimationFrame(function () {
-      pending = false;
+      scheduled = false;
       run(document.body);
     });
   }
@@ -765,7 +771,6 @@
   function watch() {
     if (observer || typeof MutationObserver !== 'function' || !document.body) return;
     observer = new MutationObserver(function () {
-      if (applying || pending) return;
       schedule();
     });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });

@@ -75,6 +75,8 @@ function pgBlocked(){ return pgPaused || !pgAudioEnabled || adShowing > 0; }
 function pgAds(){ return (bridgeOnline && bridgeApi) ? bridgeApi.advertisement : null; }
 function refreshAdState(){
   adShowing = (rewardedOpen ? 1 : 0) + (interstitialOpen ? 1 : 0);
+  if(adShowing > 0) stopTick();
+  else if(!document.hidden) startTick();
   pgApplyAudio();
 }
 function pgSend(msg){
@@ -546,7 +548,13 @@ function resumeAudio(){
   unlockAudio();
 }
 document.addEventListener('visibilitychange', function(){
-  if(document.visibilityState === 'visible') resumeAudio();
+  if(document.visibilityState === 'visible'){
+    resumeAudio();
+    if(!adShowing) startTick();
+  }else{
+    stopTick();
+    syncMoney(false);
+  }
 });
 window.addEventListener('pageshow', resumeAudio);
 document.addEventListener('touchstart', resumeAudio, { passive: true });
@@ -1539,24 +1547,26 @@ function updateHeader(){
   });
 }
 
+let moneyRaf = 0;
 function syncMoney(animate){
   state.stats.maxMoney = Math.max(state.stats.maxMoney || 0, state.money);
   claimTelegramRefBonus();
   const el = $('moneyValue');
   if(!el) return;
   const to = Math.round(state.money);
-  if(shownMoney === null){ shownMoney = to; el.textContent = moneyShort(to); return; }
+  if(moneyRaf){ cancelAnimationFrame(moneyRaf); moneyRaf = 0; }
+  if(shownMoney === null){ shownMoney = to; setText(el, moneyShort(to)); return; }
   const from = shownMoney;
   shownMoney = to;
-  if(!animate || from === to){ el.textContent = moneyShort(to); return; }
+  if(!animate || from === to || document.hidden){ setText(el, moneyShort(to)); return; }
   const t0 = performance.now(), dur = 560;
   function step(t){
     const k = Math.min(1, (t - t0) / dur);
     const e = 1 - Math.pow(1 - k, 3);
     el.textContent = moneyShort(from + (to - from) * e);
-    if(k < 1) requestAnimationFrame(step);
+    moneyRaf = k < 1 ? requestAnimationFrame(step) : 0;
   }
-  requestAnimationFrame(step);
+  moneyRaf = requestAnimationFrame(step);
 }
 
 function leagueChips(){
@@ -1959,7 +1969,7 @@ function listingModalHTML(l){
 
   return '<div class="modal-grip"></div>' +
     '<button class="modal-close" data-action="close-modal" aria-label="Закрыть">' + ic('close') + '</button>' +
-    '<div class="modal-body">' +
+    '<div class="modal-body"><div class="modal-cols"><div class="mc-left">' +
       ticketHeader(m, { year:l.year, color:l.color, badge: l.known.exact && l.ask <= v ? 'Ниже рынка' : '' }) +
       '<div class="modal-price"><div><div class="price-label">' + (buyoutPct() > 0 ? 'Цена со скидкой выкупа' : 'Цена продавца') + '</div><div class="price amber">' + money(buyPrice(l)) + '</div></div>' + priceHint + '</div>' +
       '<div class="section-title">Техпаспорт</div>' +
@@ -1975,6 +1985,7 @@ function listingModalHTML(l){
         row('Пробег', mileage, mileageCls) +
         row('Внешний вид', l.visual + ' / 100', condClass(l.visual)) +
       '</div>' + note +
+      '</div><div class="mc-right">' +
       '<div class="diag-actions">' +
         '<button class="btn ghost" data-action="inspect-basic" data-id="' + l.id + '"' + (l.known.basic ? ' disabled' : '') + '>' +
           (l.known.basic ? 'Осмотр проведён' : 'Осмотр · бесплатно') + '</button>' +
@@ -1987,7 +1998,7 @@ function listingModalHTML(l){
       '<div class="chat">' + chat + '</div>' + replies +
       '<div class="modal-foot"><button class="btn buy" data-action="buy-listing" data-id="' + l.id + '">Купить за ' + money(buyPrice(l)) + '</button></div>' +
       '<div class="tiny muted" style="text-align:center;padding:9px 0 2px">Свободно мест: ' + (capacity() - state.cars.length) + ' из ' + capacity() + '</div>' +
-    '</div>';
+    '</div></div></div>';
 }
 
 function sellModalHTML(car){
@@ -2099,12 +2110,13 @@ function renderModal(){
   else html = vipModalHTML();
   if(!html){ closeModal(); return; }
   root.innerHTML = '<div class="modal-backdrop" data-action="close-modal"></div><div class="modal' +
-    (modal.type === 'welcome' ? ' modal-welcome' : '') + '">' + html + '</div>';
+    (modal.type === 'welcome' ? ' modal-welcome' : '') + (modal.type === 'listing' || modal.type === 'sell' ? ' modal-wide' : '') + '">' + html + '</div>';
   root.classList.toggle('welcome-open', modal.type === 'welcome');
   openModalRoot();
   setupModalDrag();
   const chat = root.querySelector('.chat');
   if(chat) chat.scrollTop = chat.scrollHeight;
+  if(window.I18N) I18N.run();
 }
 
 function renderAll(){
@@ -2115,6 +2127,7 @@ function renderAll(){
   renderModal();
   updateHeader();
   checkAchievements();
+  if(window.I18N) I18N.run();
 }
 
 /* ---------------- Навигация / таймеры ---------------- */
@@ -2146,26 +2159,54 @@ function setTab(tab){
   if(prev !== tab) setTimeout(function(){ showInterstitialAd(null, 'tab_change'); }, 900);
 }
 
+/* ---------------- DOM cache / dirty text updates / loop pause ---------------- */
+let tickTimer = 0;
+function startTick(){
+  if(tickTimer) return;
+  tickTimer = setInterval(tick, 1000);
+}
+function stopTick(){
+  if(!tickTimer) return;
+  clearInterval(tickTimer);
+  tickTimer = 0;
+}
+const qCache = Object.create(null);
+function qsel(sel){
+  const el = qCache[sel];
+  if(el && el.isConnected) return el;
+  const next = document.querySelector(sel);
+  qCache[sel] = next;
+  return next;
+}
+const qaCache = Object.create(null);
+function qselAll(sel){
+  const list = qaCache[sel];
+  if(list && list.length && list[0].isConnected) return list;
+  const next = document.querySelectorAll(sel);
+  qaCache[sel] = next;
+  return next;
+}
+function setText(el, value){
+  if(!el) return;
+  const text = String(value);
+  if(el.textContent !== text) el.textContent = text;
+}
+
 function updateTimers(){
-  const vt = document.querySelector('[data-vip-timer]');
-  if(vt) vt.textContent = vipLeftText();
+  setText(qsel('[data-vip-timer]'), vipLeftText());
   if(modal && modal.type === 'vip' && vipModalActive !== vipActive()) renderModal();
-  const mt = document.querySelector('[data-market-timer]');
-  if(mt) mt.textContent = timerText(state.marketIn);
-  const nt = document.querySelector('[data-news-timer]');
-  if(nt && state.news) nt.textContent = timerText(state.news.until);
-  const at = document.querySelector('[data-auction-timer]');
-  if(at && state.auction) at.textContent = timerText(state.auction.ends);
-  const an = document.querySelector('[data-auction-next]');
-  if(an) an.textContent = timerText(state.auctionIn);
-  document.querySelectorAll('[data-sale-timer]').forEach(el => {
+  setText(qsel('[data-market-timer]'), timerText(state.marketIn));
+  if(state.news) setText(qsel('[data-news-timer]'), timerText(state.news.until));
+  if(state.auction) setText(qsel('[data-auction-timer]'), timerText(state.auction.ends));
+  setText(qsel('[data-auction-next]'), timerText(state.auctionIn));
+  qselAll('[data-sale-timer]').forEach(el => {
     const car = findCar(parseInt(el.dataset.saleTimer, 10));
-    if(car && car.sale) el.textContent = car.sale.offers.length >= 5 ? 'очередь' : Math.max(0, car.sale.nextIn) + ' с';
+    if(car && car.sale) setText(el, car.sale.offers.length >= 5 ? 'очередь' : Math.max(0, car.sale.nextIn) + ' с');
   });
 }
 
 function tick(){
-  if(pgPaused) return;
+  if(!state || pgPaused || document.hidden) return;
   if(state.news){
     state.news.until--;
     if(state.news.until <= 0){
@@ -2488,7 +2529,7 @@ function init(loaded){
   setTab(state.tab || 'market');
   updateTimers();
   syncMobileHeader();
-  setInterval(tick, 1000);
+  startTick();
   enablePersistence();
   setTimeout(function(){
     if(modal) return;

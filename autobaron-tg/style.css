@@ -1559,7 +1559,7 @@ canvas { -webkit-tap-highlight-color: transparent; }
   }
   .modal-root.open .modal.modal-wide {
     width: 94% !important;
-    max-width: 860px;
+    max-width: 860px !important;
     height: auto !important;
     max-height: 94vh !important;
   }
@@ -1586,13 +1586,22 @@ canvas { -webkit-tap-highlight-color: transparent; }
     column-gap: 22px;
     align-items: start;
   }
-  .modal-root.open .mc-right { padding-top: 32px; }
-  .modal-root.open.welcome-open .modal {
+  .modal-root.open .mc-right { padding-top: 32px !important; }
+  .modal-root.open.welcome-open .modal,
+  .modal-root.open.welcome-open .modal-welcome {
     width: 100% !important;
-    max-width: 540px;
+    max-width: 540px !important;
     margin: 0 auto !important;
     border-radius: 20px !important;
     padding-bottom: 16px !important;
+  }
+  .modal-root.open.welcome-open .welcome-body,
+  .modal-root.open.welcome-open .welcome-card {
+    width: 100% !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+    border-radius: 20px !important;
+    box-sizing: border-box !important;
   }
 }
 /* no vertical scroll inside modals on 720px+ tall screens */
